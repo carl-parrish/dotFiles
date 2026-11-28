@@ -20,7 +20,6 @@ minikube = "1.33.1"
 "github:str4d/age-plugin-yubikey" = "latest"
 "npm:mcp-cron-darwin-arm64" = "latest"
 "cargo:lumen" = "latest"
-"cargo:fclones" = "latest"
 gradle = "latest"
 
 
@@ -33,7 +32,7 @@ gradle = "latest"
 # --- Node Packages ---
 "npm:pnpm" = "latest"
 #"npm:typescript" = "latest"
-"npm:typescript" = "7.0.1-rc"
+"npm:typescript" = "7.0.2"
 "npm:@google/gemini-cli" = "latest"
 "npm:@bitwarden/cli" = "latest"
 "npm:@earendil-works/pi-coding-agent" = "latest"
@@ -44,6 +43,7 @@ gradle = "latest"
 "npm:netlify-cli" = "latest"
 "npm:@withgraphite/graphite-cli" = "latest"
 "npm:prettier" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
 
 
 {{- if ne .chezmoi.os "darwin" }}
@@ -59,7 +59,6 @@ gradle = "latest"
 "cargo:bat" = "latest"
 "cargo:fd-find" = "latest"
 "cargo:starship" = "latest"
-"cargo:fclones" = "latest"
 
 {{- else }}
 # --- Mac / Mint-Mini (Use stable binaries) ---
@@ -69,7 +68,6 @@ gradle = "latest"
 "github:sharkdp/bat" = "latest"
 "github:sharkdp/fd" = "latest"
 "github:starship/starship" = "latest"
-"github:pkolaczk/fclones" = "latest"
 {{- end }}
 
 # --- Cargo/Rust Tools (Compiled) ---
@@ -92,6 +90,8 @@ gradle = "latest"
 "cargo:https://github.com/manyougz/velotype.git" = { version = "branch:main" }
 "cargo:mdbook" = "latest"
 "cargo:mdbook-epub" = "latest"
+"cargo:fclones" = "latest"
+
 
 
 # --- Python Tools (Isolated via Pipx) ---
@@ -119,7 +119,8 @@ uv = "latest"
 "github:theseus-rs/postgresql-binaries" = { version = "17.2.0" }
 "github:yorukot/superfile" = "latest"
 "github:helix-editor/helix" = "latest"
-=======
+"github:artempyanykh/marksman" = "latest"
+"github:astral-sh/ty" = "latest"
 
 # -- Go Packages --
 "go:github.com/cli/cli/v2/cmd/gh" = "latest"
