@@ -5,6 +5,9 @@
 if type -q brew
     echo "📦 Installing macOS packages via Homebrew..."
     brew install w3m aerc
+    {{   if .workstation }}
+    brew install --cask zen
+    {{   end }}
 else
     echo "⚠️ Homebrew not found. Skipping brew bundle."
 end
@@ -15,6 +18,16 @@ end
 echo "📦 Installing Arch packages..."
 # Standard Repos
 sudo pacman -Syu --noconfirm w3m aerc
+{{ if .workstation -}}
+# Install Zen on the workstation, then export its launcher if in Distrobox.
+sudo pacman -S --needed --noconfirm zen-browser-bin
+or exit 1
+
+if set -q CONTAINER_ID; and test -n "$CONTAINER_ID"
+    distrobox-export --app Zen
+    or exit 1
+end
+{{ end -}}
 
 # AUR / Cachy Repos
 if type -q paru

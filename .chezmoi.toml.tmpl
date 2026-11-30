@@ -1,3 +1,6 @@
+{{- $workstation := promptBoolOnce . "workstation" "Is this a GUI workstation" -}}
+
+
 {{- /* --- LOGIC BLOCK START --- */ -}}
 {{- $realHostname := output "hostname" | trim -}}
 {{- $decrypted := include "bootstrap_secrets.json.age" | decrypt -}}
@@ -39,6 +42,7 @@ encryption = "age"
 
 [data]
     hostname = {{ $realHostname | quote }}
+    workstation = {{ $workstation }}
 
 [data.infisical]
   projectId = {{ $bootstrap.projectId | quote }}
