@@ -1,12 +1,16 @@
 function _ghf_pick --description 'fzf picker for tab-separated "owner/repo<TAB>description"'
+    set -l copy wl-copy
+    command -q pbcopy; and set copy pbcopy
+
     fzf --delimiter \t --with-nth 1,2 \
-        --header 'enter: README | ctrl-o: w3m | ctrl-b: browser | ctrl-g: clone | ctrl-y: copy name' \
+        --header 'enter: README (nvim) | ctrl-v: viewer | ctrl-o: w3m | ctrl-b: browser | ctrl-g: clone | ctrl-y: copy' \
         --preview 'gh repo view {1}' --preview-window 'right:60%:wrap' \
-        --bind 'enter:execute(gh repo view {1} | less -R)' \
+        --bind 'enter:execute(fish -c "ghf-readme {1} nvim")' \
+        --bind 'ctrl-v:execute-silent(fish -c "ghf-readme {1} viewer" &)' \
         --bind 'ctrl-o:execute(w3m https://github.com/{1})' \
         --bind 'ctrl-b:execute-silent(gh repo view -w {1})' \
         --bind 'ctrl-g:become(gh repo clone {1})' \
-        --bind 'ctrl-y:execute-silent(echo -n {1} | wl-copy)'
+        --bind "ctrl-y:execute-silent(echo -n {1} | $copy)"
 end
 
 function ghf --description 'Browse GitHub repos with fzf: mine | stars [-r] | search <terms>'
