@@ -90,22 +90,30 @@ if status is-interactive
         mise activate fish | source
     end
 
-    # 2. Atuin
+    # 2. Helix key bindings
+    fish_helix_key_bindings
+    #fish_vi_key_bindings
+
+
+    # 3. Atuin
     if type -q atuin
         atuin init fish | source
     end
 
-    # 3. Starship
+    # 4. Starship
     if type -q starship
         starship init fish | source
+        function fish_mode_prompt
+          fish_helix_mode_prompt
+        end
     end
 
-    # 4. Jujutsu Workspace Manager (jjw)
+    # 5. Jujutsu Workspace Manager (jjw)
     #if type -q jjw
     #    jjw init fish | source
     #end
 
-    # 5. Zoxide
+    # 6. Zoxide
     if type -q zoxide
         # Configure fzf options specifically for interactive zoxide selection
         set -gx ZOXIDE_INTERACTIVE_CMD "fzf --height 50% --reverse --inline-info \
@@ -159,8 +167,6 @@ if status is-interactive
     end
 
 
-  # 6. Vi key bindings
-  fish_vi_key_bindings
 end
 
 # =========================

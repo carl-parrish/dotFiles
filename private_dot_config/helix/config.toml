@@ -1,0 +1,36 @@
+theme = "base16_default"
+
+[editor]
+line-number = "relative"
+bufferline = "multiple"
+color-modes = true
+auto-format = true
+end-of-line-diagnostics = "hint"
+true-color = true
+rulers = [80, 120]
+
+[editor.auto-save]
+focus-lost = true
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[editor.soft-wrap]
+enable = false
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+
+[editor.lsp]
+display-inlay-hints = true
+display-messages = true
+
+[editor.file-picker]
+hidden = false
+
+[keys.normal]
+space.w = ":write"
+space.q = ":quit"
+space.h = ":toggle lsp.display-inlay-hints"

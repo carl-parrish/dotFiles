@@ -1,0 +1,86 @@
+# --- Language Servers ---
+[language-server.terraform-ls]
+command = "terraform-ls"
+args = ["serve"]
+
+
+[language-server.eslint]
+command = "vscode-eslint-language-server"
+args = ["--stdio"]
+
+[language-server.eslint.config]
+validate = "on"
+experimental = { useFlatConfig = true }
+workingDirectory = { mode = "auto" }
+
+[language-server.tsc]
+command = "tsc"
+args = ["--lsp", "--stdio"]
+
+[language-server.tailwindcss-ls]
+command = "tailwindcss-language-server"
+args = ["--stdio"]
+
+[language-server.ruff]
+command = "ruff"
+args = ["server"]
+
+[language-server.ty]
+command = "ty"
+args = ["server"]
+
+# --- Languages ---
+
+[[language]]
+name = "hcl"
+file-types = ["hcl", "tf", "tfvars"]
+auto-format = true
+formatter = { command = "tofu", args = ["fmt", "-"] }
+
+[[language]]
+name = "go"
+auto-format = true
+
+[[language]]
+name = "markdown"
+language-servers = ["marksman"]
+auto-format = false        # let Velotype own canonical formatting
+soft-wrap.enable = true
+soft-wrap.wrap-at-text-width = true
+text-width = 80
+rulers = []
+
+[[language]]
+name = "javascript"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+language-servers = ["tsc", "eslint"]
+
+[[language]]
+name = "jsx"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+language-servers = ["tsc", "eslint"]
+
+[[language]]
+name = "typescript"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+language-servers = ["tsc", "eslint"]
+
+[[language]]
+name = "tsx"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+language-servers = ["tsc", "eslint"]
+
+[[language]]
+name = "json"
+formatter = { command = "prettier", args = ["--parser", "json"] }
+
+
+[[language]]
+name = "python"
+language-servers = ["ty","ruff"]
+auto-format = true
+formatter = { command = "ruff", args = ["format", "-"] }
