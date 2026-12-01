@@ -8,6 +8,8 @@ This repo is independent from, but complementary to, my [homelab](https://github
 
 Managed with [chezmoi](https://www.chezmoi.io/).
 
+> **Source of truth:** All changes are authored and pushed to my self-hosted Forgejo instance (`git.deeplydigital.net/cparrish/dotFiles`). The GitHub repository (`github.com/carl-parrish/dotFiles`) is a **read-only public mirror** maintained automatically by Forgejo. Do not push directly to GitHub. If you want to adapt this setup for yourself, fork it and point `origin` at your own fork.
+
 ## Design Principles
 
 ### Environment Replication Over Tool Deprivation
@@ -104,19 +106,29 @@ sudo tailscale up
 ```
 
 ### Install Chezmoi and Apply Dotfiles
-> ⚠️ **CRITICAL FOR SECURE NODES:** If you are setting up a machine that requires decrypting repository secrets via YubiKey, **DO NOT run the one-liners below**. They will fail immediately on template compilation. Instead, follow the step-by-step pipeline in [bootstrap.md](./bootstrap.md).
+> ⚠️ **CRITICAL FOR SECURE NODES:** If you are setting up a machine that requires decrypting repository secrets via YubiKey, **DO NOT run the one-liner below**. It will fail immediately on template compilation. Instead, follow the step-by-step pipeline in [bootstrap.md](./bootstrap.md).
 
-#### Option A: Public Repo
-
-```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply https://github.com/carl-parrish/dotFiles
-```
-
-#### Option B: Tailnet Repo
+#### My Machines (Tailnet Forgejo — Canonical)
 
 ```bash
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply https://git.deeplydigital.net/cparrish/dotFiles
 ```
+
+Once SSH config and keys are applied, switch `origin` to Forgejo over SSH so all pushes go to Forgejo first:
+
+```fish
+git -C ~/.local/share/chezmoi remote set-url origin ssh://git@git.deeplydigital.net:2222/cparrish/dotFiles.git
+```
+
+#### Using This Repo as a Reference (Others)
+
+GitHub (`https://github.com/carl-parrish/dotFiles`) is a **read-only mirror** of Forgejo intended as a reference implementation rather than a drop-in install—running `chezmoi init --apply` directly against it will fail on YubiKey/age decryption and Infisical lookups.
+
+To adapt this repo for your own environment:
+
+1. Fork `https://github.com/carl-parrish/dotFiles` to your own account/host.
+2. Replace `.age-recipients`, `bootstrap_secrets.json.age`, and the Infisical/Tailscale references in `.chezmoi.toml.tmpl` with your own identity and hosts.
+3. Ensure your local chezmoi repo's `origin` points to **your own fork**, not this mirror.
 
 ### Finalize Setup
 
@@ -169,7 +181,7 @@ That consistency reduces friction, mistakes, and setup time.
 
 ## Related Repositories
 
-- [dotFiles](https://github.com/carl-parrish/dotFiles) — portable operator environment
+- [dotFiles](https://github.com/carl-parrish/dotFiles) — portable operator environment (read-only GitHub mirror of Forgejo)
 - [homelab](https://github.com/carl-parrish/homelab) — infrastructure and self-hosted platform patterns
 
 ## Provisioning and Recovery

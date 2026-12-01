@@ -12,11 +12,15 @@ Using these phases avoids overloading the term "bootstrap" and makes the trust c
 
 Use these values and discovery commands when maintaining or recovering this repo's bootstrap path.
 
-- **Source Repo:** `https://github.com/carl-parrish/dotFiles`
+- **Canonical Source Repo (Forgejo SSH):** `ssh://git@git.deeplydigital.net:2222/cparrish/dotFiles.git`
+- **Bootstrap Clone URL (Tailnet HTTPS):** `https://git.deeplydigital.net/cparrish/dotFiles`
+- **Public Mirror (Read-Only):** `https://github.com/carl-parrish/dotFiles` *(automatically mirrored from Forgejo — never push here)*
 - **Chezmoi Source State:** `~/.local/share/chezmoi/`
 - **Chezmoi Config Path:** `~/.config/chezmoi/chezmoi.toml`
 - **YubiKey Identity Path:** `~/.config/chezmoi/yubikey-identity.txt`
 - **Bootstrap Secret Artifact:** `bootstrap_secrets.json.age`
+
+> **Adapting this repo for your own use?** The GitHub repository is read-only and tied to my YubiKey and Infisical setup. Fork it first, replace the age recipients and bootstrap secrets with your own, and update `origin` to point at your own fork.
 
 ### Discovery Commands
 
@@ -103,9 +107,13 @@ The solution is:
 
 ### 1. Initialize the raw repository
 
+Initialize from Forgejo over Tailscale (HTTPS works before SSH keys are provisioned):
+
 ```fish
-chezmoi init --no-tty https://github.com/carl-parrish/dotFiles
+chezmoi init --no-tty https://git.deeplydigital.net/cparrish/dotFiles
 ```
+
+> If Tailscale is not yet connected, you can fall back to the read-only GitHub mirror (`https://github.com/carl-parrish/dotFiles`), **but you must switch `origin` to Forgejo in step 4** before making any changes. If you are bootstrapping from your own fork, use your fork's URL instead.
 
 At this point, the raw repository contents are now local under:
 
@@ -144,6 +152,22 @@ chezmoi apply
 3. It successfully renders `.chezmoi.toml.tmpl`
 4. The temporary bootstrap state is replaced by the full managed configuration
 
+### 4. Point `origin` to Forgejo over SSH (Required)
+
+All writes must go to Forgejo first so its automatic mirror keeps GitHub in sync. Once `chezmoi apply` has provisioned `~/.ssh/config` and your SSH keys, switch `origin` to Forgejo SSH:
+
+```fish
+git -C ~/.local/share/chezmoi remote set-url origin ssh://git@git.deeplydigital.net:2222/cparrish/dotFiles.git
+```
+
+Verify the remote before making or pushing any commits:
+
+```fish
+git -C ~/.local/share/chezmoi remote -v
+```
+
+> If you forked this repository for your own environment, update `origin` to point to **your own fork** instead.
+
 ## Expected Result
 
 A successful run should leave the system in this state:
@@ -151,6 +175,7 @@ A successful run should leave the system in this state:
 - encrypted files decrypt correctly
 - templates render without failure
 - the managed Chezmoi configuration replaces the temporary stub
+- `origin` points to Forgejo SSH (`ssh://git@git.deeplydigital.net:2222/cparrish/dotFiles.git`), or your own fork
 - the rest of the environment can now be applied normally
 
 ## Troubleshooting
