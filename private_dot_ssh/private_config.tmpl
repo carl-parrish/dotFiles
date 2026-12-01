@@ -6,7 +6,7 @@ Host *
   AddKeysToAgent yes
 {{- if eq $os "darwin" }}
   UseKeychain yes
-  IdentityFile ~/.ssh/id_rsa
+#  IdentityFile ~/.ssh/id_rsa
 {{- else }}
 #  IdentityFile ~/.ssh/id_ed25519
 {{- end }}
