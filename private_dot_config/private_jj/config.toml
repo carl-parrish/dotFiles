@@ -16,3 +16,7 @@ auto-track-bookmarks = "*"
 
 [signing]
 behavior = "own"
+
+[user]
+name="Carl Parrish"
+email="cparrish@sourcesamurai.com"
