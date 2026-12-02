@@ -13,25 +13,38 @@ else
 end
 
 {{ else if eq .chezmoi.os "linux" -}}
-# --- CachyOS / Arch ---
-{{   if eq .chezmoi.osRelease.id "cachyos" "arch" -}}
-echo "📦 Installing Arch packages..."
+# --- CachyOS ---
+{{   if eq .chezmoi.osRelease.id "cachyos" -}}
+echo "📦 Installing CachyOS packages..."
 # Standard Repos
-sudo pacman -Syu --noconfirm w3m aerc
-{{ if .workstation -}}
-# Install Zen on the workstation, then export its launcher if in Distrobox.
-sudo pacman -S --needed --noconfirm zen-browser-bin
+sudo pacman -Syu --noconfirm w3m aerc wezterm
 or exit 1
 
-if set -q CONTAINER_ID; and test -n "$CONTAINER_ID"
-    distrobox-export --app Zen
-    or exit 1
-end
+# Base tooling not provided by mise or the image
+# pcsclite is a hard runtime dep of age-plugin-yubikey (bootstrap.md Phase 1)
+sudo pacman -S --needed --noconfirm pcsclite less openssh rsync wget unzip zip \
+    man-db man-pages bash-completion pacman-contrib wl-clipboard tree lsof bc \
+    time pigz words inetutils mtr tcpdump traceroute nss-mdns glibc-locales
+or exit 1
+{{ if .workstation -}}
+# Install Zen on the workstation
+sudo pacman -S --needed --noconfirm zen-browser-bin noctalia
+or exit 1
+
+# Workstation GUI stack
+sudo pacman -S --needed --noconfirm fuzzel quickshell vte-common mesa \
+    vulkan-intel vulkan-radeon xorg-xauth
+or exit 1
 {{ end -}}
 
 # AUR / Cachy Repos
+if not type -q paru
+    sudo pacman -S --needed --noconfirm paru
+    or exit 1
+end
+
 if type -q paru
-    paru -S --noconfirm dlauncher
+    paru -S --needed --noconfirm dlauncher
 end
 {{   end -}}
 

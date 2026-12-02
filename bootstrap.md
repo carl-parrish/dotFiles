@@ -56,6 +56,14 @@ Optional but commonly needed in this environment:
 - `curl`
 - `tailscale`
 
+`age-plugin-yubikey` also needs the PC/SC smartcard daemon library at runtime, which is
+not a `PATH` tool and is therefore easy to miss:
+
+- `pcsclite` (Arch / CachyOS), `pcsc-lite` (Fedora), `pcscd`/`libpcsclite1` (Debian)
+
+Without it the binary resolves but cannot talk to the YubiKey, so Phase 1 fails and
+`bootstrap_secrets.json.age` never decrypts.
+
 If you maintain distro-specific install steps elsewhere, keep those there and treat this section as the minimum dependency boundary.
 
 ### Verification
@@ -68,6 +76,14 @@ command -v age-plugin-yubikey
 ```
 
 If any of these commands fail, stop here and install the missing dependency before continuing.
+
+Confirm the smartcard stack is present too, since `command -v` cannot detect it:
+
+```fish
+pcscd --version
+```
+
+If `pcscd` is missing, install `pcsclite` before continuing.
 
 ## Phase 1 — Identity & Trust Initialization
 
