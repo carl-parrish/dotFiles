@@ -294,3 +294,4 @@ autostart = true
 
 [threads]
 enabled = true
+capture_tools = true
