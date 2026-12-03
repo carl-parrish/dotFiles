@@ -82,6 +82,11 @@ end
 # Interactive-only init
 # =========================
 if status is-interactive
+    # 0. Auto-launch Zellij ONLY inside WezTerm (fail-safe: no `exec`, skips foot/SSH)
+    if isatty stdin; and test "$TERM_PROGRAM" = WezTerm; and not set -q ZELLIJ; and not set -q NO_ZELLIJ; and type -q zellij
+        zellij attach -c default
+    end
+
     # Set TTY for GPG pinentry prompts
     set -x GPG_TTY (tty)
 
