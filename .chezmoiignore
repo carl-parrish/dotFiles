@@ -2,3 +2,11 @@
 .config/fish/fish_variables
 .config/fish/conf.d/fish_frozen_*
 .config/nvim/lazy-lock.json
+.config/hermes/state.db*
+.config/hermes/auth.json
+.config/hermes/auth.lock
+.config/hermes/models_dev_cache.json
+.config/hermes/audio_cache/**
+.config/hermes/image_cache/**
+.config/hermes/logs/**
+.config/hermes/sessions/**
