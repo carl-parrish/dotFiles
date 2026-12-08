@@ -12,6 +12,10 @@ rust = "1.100.1"
 kubectl = "1.31.0"
 opentofu = "1.7.0"
 
+{{- if eq .chezmoi.hostname "raspberrypi" }}
+"conda:git" = "2.47.0"
+{{- end }}
+
 {{- if eq .chezmoi.os "darwin" }}
 # macOS Only: Study & Runtime
 minikube = "1.33.1"
