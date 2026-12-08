@@ -1,0 +1,7 @@
+model:
+  provider: "custom"
+  base_url: "https://routellm.abacus.ai/v1"
+  default: "gemini-4-hydrogen"
+  api_key: "{{ .secrets.ABACUS_API_KEY }}"
+  context_length: 64000
+  config_version: 33
