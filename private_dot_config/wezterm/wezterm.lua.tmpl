@@ -40,9 +40,59 @@ config.front_end = 'OpenGL'
 {{ end -}}
 
 config.term = "wezterm"
-config.colors = { 
-    foreground = "yellow", 
-    background = "black"
+config.colors = {
+    foreground = "#ECEEF2",
+    background = "#050507",
+    cursor_bg = "#FFF000",
+    cursor_fg = "#050507",
+    cursor_border = "#FFF000",
+    selection_bg = "#22242E",
+    selection_fg = "#ECEEF2",
+    split = "#22242E",
+    ansi = {
+        "#050507", -- black
+        "#FF5C5C", -- red
+        "#7CE38B", -- green
+        "#FFF000", -- yellow
+        "#6CB6FF", -- blue
+        "#D2A8FF", -- magenta
+        "#5CE1E6", -- cyan
+        "#ECEEF2", -- white
+    },
+    brights = {
+        "#686D80", -- bright black
+        "#FF5C5C", -- bright red
+        "#7CE38B", -- bright green
+        "#FFF000", -- bright yellow
+        "#6CB6FF", -- bright blue
+        "#D2A8FF", -- bright magenta
+        "#5CE1E6", -- bright cyan
+        "#ECEEF2", -- bright white
+    },
+    tab_bar = {
+        background = "#050507",
+        active_tab = {
+            bg_color = "#121318",
+            fg_color = "#FFF000",
+            intensity = "Bold",
+        },
+        inactive_tab = {
+            bg_color = "#050507",
+            fg_color = "#686D80",
+        },
+        inactive_tab_hover = {
+            bg_color = "#22242E",
+            fg_color = "#ECEEF2",
+        },
+        new_tab = {
+            bg_color = "#050507",
+            fg_color = "#686D80",
+        },
+        new_tab_hover = {
+            bg_color = "#22242E",
+            fg_color = "#5CE1E6",
+        },
+    },
 }
 -- =========================================================
 -- 2. HELPER FUNCTIONS
@@ -76,11 +126,11 @@ local function update_status_and_background(window, pane)
 
     if success and process then
         if process:find("fish") then
-            overrides.colors = { background = "black" }
+            overrides.colors = { background = "#050507" }
             background_definition = {
-            -- Layer 1: Solid Black Base
+            -- Layer 1: Solid OLED Black Base
             {
-                source = { Color = "black" },
+                source = { Color = "#050507" },
                 width = "100%",
                 height = "100%",
                 opacity = 1.0,

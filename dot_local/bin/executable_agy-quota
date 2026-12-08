@@ -1,0 +1,89 @@
+#!/usr/bin/env nu
+
+def parse-quota [] {
+    let now = (date now)
+    agy usage --json
+    | from json
+    | get response
+    | lines
+    | where { |line| ($line | str trim | is-not-empty) }
+    | parse "{pool}\t{window}\t{remaining}\t{reset_utc}"
+    | update window { |row| $row.window | str replace " Limit Remaining" "" }
+    | insert pct { |row|
+        $row.remaining | str replace "%" "" | into int
+    }
+    | insert resets_in { |row|
+        let diff = (($row.reset_utc | into datetime) - $now)
+        if $diff <= 0sec { "now" } else { $diff | format duration hr }
+    }
+    | insert resets_at { |row|
+        $row.reset_utc
+        | into datetime
+        | date to-timezone local
+        | format date "%a %b %d %I:%M %p"
+    }
+}
+
+def format-short [table] {
+    $table
+    | each { |r|
+        let tag = if ($r.pool | str starts-with "Gemini") { "Gem" } else { "Cla/GPT" }
+        let win = if $r.window == "Weekly" { "7d" } else { "5h" }
+        $"($tag):($win)=($r.remaining)"
+    }
+    | str join " | "
+}
+
+def main [
+    --short          # Output compact one-line summary
+    --cached         # Read from cache and refresh asynchronously if stale
+    --refresh        # Force synchronous cache update
+    --ttl: duration = 5min
+] {
+    let cache_dir = ($env.XDG_CACHE_HOME? | default ($env.HOME | path join ".cache"))
+    let cache_file = ($cache_dir | path join "agy-quota-short.txt")
+    let min_file = ($cache_dir | path join "agy-quota-min.txt")
+    let lock_file = ($cache_dir | path join "agy-quota-short.lock")
+
+    if $refresh {
+        mkdir $cache_dir
+        try {
+            let table = (parse-quota)
+            let out = (format-short $table)
+            if ($out | is-not-empty) {
+                $out | save -f $cache_file
+                ($table | get pct | math min | into string) | save -f $min_file
+            }
+        }
+        rm -f $lock_file
+        return
+    }
+
+    if $cached {
+        let exists = ($cache_file | path exists)
+        let is_stale = if $exists {
+            let modified = (ls $cache_file | get 0.modified)
+            ((date now) - $modified) > $ttl
+        } else {
+            true
+        }
+
+        if $is_stale and not ($lock_file | path exists) {
+            mkdir $cache_dir
+            "" | save -f $lock_file
+            ^sh -c 'nohup agy-quota --refresh >/dev/null 2>&1 &'
+        }
+
+        if $exists {
+            print (open --raw $cache_file | str trim)
+        }
+        return
+    }
+
+    let table = (parse-quota)
+    if $short {
+        format-short $table
+    } else {
+        $table | select pool window remaining resets_in resets_at
+    }
+}

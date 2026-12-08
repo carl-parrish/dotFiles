@@ -1,0 +1,98 @@
+# CyberDream OLED / Lemon custom theme for Helix
+
+"ui.background" = { bg = "bg0" }
+"ui.background.separator" = { fg = "bg2" }
+"ui.cursor" = { fg = "bg0", bg = "yellow" }
+"ui.cursor.match" = { fg = "yellow", bg = "bg2", modifiers = ["bold"] }
+"ui.cursor.primary" = { fg = "bg0", bg = "yellow" }
+"ui.cursorline.primary" = { bg = "bg1" }
+"ui.cursorcolumn.primary" = { bg = "bg1" }
+"ui.gutter" = { bg = "bg0" }
+"ui.linenr" = { fg = "fg_dim" }
+"ui.linenr.selected" = { fg = "yellow", modifiers = ["bold"] }
+"ui.statusline" = { fg = "fg0", bg = "bg1" }
+"ui.statusline.inactive" = { fg = "fg_dim", bg = "bg1" }
+"ui.statusline.normal" = { fg = "bg0", bg = "yellow", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg0", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg0", bg = "cyan", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "fg_dim", bg = "bg0" }
+"ui.bufferline.active" = { fg = "yellow", bg = "bg1", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg0", bg = "bg1" }
+"ui.window" = { fg = "bg2" }
+"ui.help" = { fg = "fg0", bg = "bg1" }
+"ui.text" = { fg = "fg0" }
+"ui.text.focus" = { fg = "yellow", bg = "bg2", modifiers = ["bold"] }
+"ui.selection" = { bg = "bg2" }
+"ui.selection.primary" = { bg = "bg2" }
+"ui.menu" = { fg = "fg0", bg = "bg1" }
+"ui.menu.selected" = { fg = "bg0", bg = "yellow", modifiers = ["bold"] }
+"ui.virtual.ruler" = { bg = "bg1" }
+"ui.virtual.whitespace" = { fg = "bg2" }
+"ui.virtual.indent-guide" = { fg = "bg2" }
+"ui.virtual.inlay-hint" = { fg = "fg_dim" }
+
+"comment" = { fg = "fg_dim" }
+"constant" = { fg = "magenta" }
+"constant.numeric" = { fg = "magenta" }
+"constant.character.escape" = { fg = "cyan" }
+"string" = { fg = "green" }
+"string.regexp" = { fg = "orange" }
+"variable" = { fg = "fg0" }
+"variable.builtin" = { fg = "cyan" }
+"variable.parameter" = { fg = "fg0" }
+"variable.other.member" = { fg = "cyan" }
+"label" = { fg = "orange" }
+"punctuation" = { fg = "fg_dim" }
+"punctuation.delimiter" = { fg = "fg_dim" }
+"punctuation.bracket" = { fg = "fg0" }
+"keyword" = { fg = "yellow" }
+"keyword.control" = { fg = "yellow" }
+"keyword.function" = { fg = "yellow" }
+"keyword.return" = { fg = "yellow" }
+"operator" = { fg = "cyan" }
+"function" = { fg = "blue" }
+"function.builtin" = { fg = "blue" }
+"function.macro" = { fg = "magenta" }
+"tag" = { fg = "yellow" }
+"namespace" = { fg = "cyan" }
+"type" = { fg = "cyan" }
+"type.builtin" = { fg = "cyan" }
+"constructor" = { fg = "cyan" }
+"attribute" = { fg = "orange" }
+"special" = { fg = "magenta" }
+
+"markup.heading" = { fg = "yellow", modifiers = ["bold"] }
+"markup.list" = { fg = "cyan" }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.link.url" = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.text" = { fg = "cyan" }
+"markup.quote" = { fg = "fg_dim" }
+"markup.raw" = { fg = "green" }
+
+"diff.plus" = { fg = "green" }
+"diff.minus" = { fg = "red" }
+"diff.delta" = { fg = "orange" }
+
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "orange", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"error" = { fg = "red" }
+"warning" = { fg = "orange" }
+"info" = { fg = "blue" }
+"hint" = { fg = "cyan" }
+
+[palette]
+bg0 = "#050507"
+bg1 = "#121318"
+bg2 = "#22242E"
+fg_dim = "#686D80"
+fg0 = "#ECEEF2"
+yellow = "#FFF000"
+cyan = "#5CE1E6"
+green = "#7CE38B"
+blue = "#6CB6FF"
+magenta = "#D2A8FF"
+red = "#FF5C5C"
+orange = "#FF9E44"

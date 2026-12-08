@@ -121,9 +121,6 @@ if status is-interactive
     # 4. Starship
     if type -q starship
         starship init fish | source
-        function fish_mode_prompt
-          fish_helix_mode_prompt
-        end
     end
 
     # 5. Jujutsu Workspace Manager (jjw)

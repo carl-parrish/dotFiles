@@ -1,0 +1,15 @@
+themes {
+    cyberdream {
+        fg "#ECEEF2"
+        bg "#121318"
+        black "#050507"
+        red "#FF5C5C"
+        green "#7CE38B"
+        yellow "#FFF000"
+        blue "#6CB6FF"
+        magenta "#D2A8FF"
+        cyan "#5CE1E6"
+        white "#ECEEF2"
+        orange "#FF9E44"
+    }
+}
