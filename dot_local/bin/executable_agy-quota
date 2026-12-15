@@ -1,6 +1,7 @@
 #!/usr/bin/env nu
 
 def parse-quota [] {
+    if (which agy | is-empty) { return }
     let now = (date now)
     agy usage --json
     | from json
@@ -34,6 +35,15 @@ def format-short [table] {
     | str join " | "
 }
 
+def write-cache [table, cache_dir: string, cache_file: string, min_file: string] {
+    let out = (format-short $table)
+    if ($out | is-not-empty) {
+        mkdir $cache_dir
+        $out | save -f $cache_file
+        ($table | get pct | math min | into string) | save -f $min_file
+    }
+}
+
 def main [
     --short          # Output compact one-line summary
     --cached         # Read from cache and refresh asynchronously if stale
@@ -49,11 +59,7 @@ def main [
         mkdir $cache_dir
         try {
             let table = (parse-quota)
-            let out = (format-short $table)
-            if ($out | is-not-empty) {
-                $out | save -f $cache_file
-                ($table | get pct | math min | into string) | save -f $min_file
-            }
+            write-cache $table $cache_dir $cache_file $min_file
         }
         rm -f $lock_file
         return
@@ -68,10 +74,17 @@ def main [
             true
         }
 
-        if $is_stale and not ($lock_file | path exists) {
+        let lock_active = if ($lock_file | path exists) {
+            let lock_modified = (ls $lock_file | get 0.modified)
+            ((date now) - $lock_modified) < 2min
+        } else {
+            false
+        }
+
+        if $is_stale and (not $lock_active) {
             mkdir $cache_dir
             "" | save -f $lock_file
-            ^sh -c 'nohup agy-quota --refresh >/dev/null 2>&1 &'
+            ^sh -c 'nohup agy-quota --refresh >/dev/null 2>&1 </dev/null &'
         }
 
         if $exists {
@@ -81,8 +94,9 @@ def main [
     }
 
     let table = (parse-quota)
+    try { write-cache $table $cache_dir $cache_file $min_file }
     if $short {
-        format-short $table
+        print (format-short $table)
     } else {
         $table | select pool window remaining resets_in resets_at
     }

@@ -1,7 +1,7 @@
 palette = 'cyberdream'
 
 format = """
-${custom.agy_quota_ok}${custom.agy_quota_warn}${custom.agy_quota_crit}$line_break\
+${custom.agy_quota_init}${custom.agy_quota_ok}${custom.agy_quota_warn}${custom.agy_quota_crit}$line_break\
 [](color_orange)\
 $os\
 $hostname\
@@ -28,10 +28,18 @@ $line_break$character"""
 
 right_format = """$time"""
 
+# Bootstrap cache on fresh machines (no output)
+[custom.agy_quota_init]
+when = '[ ! -f "$HOME/.cache/agy-quota-min.txt" ] && command -v agy-quota >/dev/null 2>&1'
+command = 'nohup agy-quota --cached >/dev/null 2>&1 </dev/null &'
+shell = ["sh"]
+format = "$output"
+command_timeout = 100
+
 # Over 80% -> Mint Green
 [custom.agy_quota_ok]
 when = '[ -f "$HOME/.cache/agy-quota-min.txt" ] && [ "$(cat "$HOME/.cache/agy-quota-min.txt")" -gt 80 ]'
-command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then agy-quota --cached >/dev/null; fi'
+command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then nohup agy-quota --cached >/dev/null 2>&1 </dev/null & fi'
 shell = ["sh"]
 format = "[󰚩 $output]($style) "
 style = "bold #7CE38B"
@@ -40,7 +48,7 @@ command_timeout = 100
 # 20% to 80% -> Lemon Yellow
 [custom.agy_quota_warn]
 when = '[ -f "$HOME/.cache/agy-quota-min.txt" ] && m="$(cat "$HOME/.cache/agy-quota-min.txt")" && [ "$m" -ge 20 ] && [ "$m" -le 80 ]'
-command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then agy-quota --cached >/dev/null; fi'
+command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then nohup agy-quota --cached >/dev/null 2>&1 </dev/null & fi'
 shell = ["sh"]
 format = "[󰚩 $output]($style) "
 style = "bold #FFF000"
@@ -49,7 +57,7 @@ command_timeout = 100
 # Under 20% -> Coral Red
 [custom.agy_quota_crit]
 when = '[ -f "$HOME/.cache/agy-quota-min.txt" ] && [ "$(cat "$HOME/.cache/agy-quota-min.txt")" -lt 20 ]'
-command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then agy-quota --cached >/dev/null; fi'
+command = 'cat "$HOME/.cache/agy-quota-short.txt"; if [ -n "$(find "$HOME/.cache/agy-quota-short.txt" -mmin +5 2>/dev/null)" ]; then nohup agy-quota --cached >/dev/null 2>&1 </dev/null & fi'
 shell = ["sh"]
 format = "[󰚩 $output]($style) "
 style = "bold #FF5C5C"
