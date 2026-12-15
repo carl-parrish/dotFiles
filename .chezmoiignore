@@ -10,3 +10,7 @@
 .config/hermes/image_cache/**
 .config/hermes/logs/**
 .config/hermes/sessions/**
+.config/hermes/response_store.db*
+.config/hermes/kanban.db*
+.config/hermes/cache/**,
+.config/hermes/gateway_state.json
