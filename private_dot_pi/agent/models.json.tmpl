@@ -1,0 +1,42 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "ollama": {
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "baseUrl": "{{ if eq .chezmoi.hostname "Mac-mini" }}http://127.0.0.1:11434/v1{{ else }}http://mac-mini.cuttlefish-gorgon.ts.net:11434/v1{{ end }}",
+      "models": [
+        {
+          "_launch": true,
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "id": "gemma4:26b",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true
+        }
+      ]
+    },
+    "abacus": {
+      "api": "openai-completions",
+      "apiKey": {{ .secrets.ABACUS_API_KEY | quote }},
+      "baseUrl": "https://routellm.abacus.ai/v1",
+      "models": [
+        {
+          "id": "route-llm",
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "reasoning": true
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "contextWindow": 1000000,
+          "maxTokens": 65536,
+          "reasoning": true
+        }
+      ]
+    }
+  }
+}

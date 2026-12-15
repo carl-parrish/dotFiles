@@ -1,0 +1,20 @@
+{
+  "defaultModel": "gemini-4-hydrogen",
+  "defaultProvider": "google",
+  "lastChangelogVersion": "1.10.0",
+  "packages": [
+    {
+      "extensions": [
+        "-src/index.ts"
+      ],
+      "source": "npm:pi-opencode"
+    },
+    "npm:@ollama/pi-web-search",
+    "npm:@a5c-ai/babysitter-pi",
+    "npm:@agent-ops/pi-nats-channel",
+    "npm:pi-sdd-stack",
+    "npm:@0xkahi/pi-vim-keys"
+  ],
+  "defaultThinkingLevel": "high",
+  "theme": "dark"
+}
