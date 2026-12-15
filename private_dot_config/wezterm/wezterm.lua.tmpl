@@ -152,23 +152,6 @@ end
         overrides.background = background_definition
         window:set_config_overrides(overrides)
     end
-
-    -- ActivityWatch Heartbeat
-    pcall(function()
-        local _, xh_path, _ = wezterm.run_child_process({ 'mise', 'which', 'xh' })
-        if xh_path then
-            xh_path = xh_path:gsub("%s+", "")
-            if xh_path ~= "" then
-                wezterm.background_run_child_process({
-                    xh_path, '--ignore-stdin', '--quiet', 'POST',
-                    'https://aw.sourcecodesamurai.com/api/0/buckets/aw-watcher-wezterm/heartbeat?pulsetime=30',
-                    'timestamp=' .. os.date('!%Y-%m-%dT%H:%M:%SZ'),
-                    'duration=0',
-                    'data[title]=' .. window:active_tab():get_title()
-                })
-            end
-        end
-    end)
 end
 
 wezterm.on("update-status", update_status_and_background)
