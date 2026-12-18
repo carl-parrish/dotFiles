@@ -9,7 +9,7 @@ function bcopy --description "Copy file contents to clipboard using bat (osc52/p
         type -q osc52; and set clip_cmd osc52 copy
     end
 
-    if test -z "$clip_cmd"
+    if test (count $clip_cmd) -eq 0
         if test (uname) = Darwin; and type -q pbcopy
             set clip_cmd pbcopy
         else if set -q WAYLAND_DISPLAY; and type -q wl-copy
