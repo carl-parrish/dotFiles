@@ -14,14 +14,22 @@ def parse-quota [] {
         $row.remaining | str replace "%" "" | into int
     }
     | insert resets_in { |row|
-        let diff = (($row.reset_utc | into datetime) - $now)
-        if $diff <= 0sec { "now" } else { $diff | format duration hr }
+        if ($row.reset_utc | str trim | is-empty) {
+            "-"
+        } else {
+            let diff = (($row.reset_utc | into datetime) - $now)
+            if $diff <= 0sec { "now" } else { $diff | format duration hr }
+        }
     }
     | insert resets_at { |row|
-        $row.reset_utc
-        | into datetime
-        | date to-timezone local
-        | format date "%a %b %d %I:%M %p"
+        if ($row.reset_utc | str trim | is-empty) {
+            "-"
+        } else {
+            $row.reset_utc
+            | into datetime
+            | date to-timezone local
+            | format date "%a %b %d %I:%M %p"
+        }
     }
 }
 

@@ -4,6 +4,7 @@
 
 env {
     COLORFGBG "15;0"
+    fish_features "no-query-term"
 }
 
 keybinds clear-defaults=true {
