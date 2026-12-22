@@ -1,3 +1,20 @@
+-- Disable Lua bytecode cache only when the Neovim cache dir has a short NAME_MAX (e.g. eCryptfs 143-char limit)
+local function is_short_namemax_cache()
+  local cache_dir = vim.fn.stdpath 'cache'
+  local out = vim.fn.system { 'stat', '-f', '-c', '%T %l', cache_dir }
+  if vim.v.shell_error ~= 0 then
+    return false
+  end
+  local fstype, namemax = out:match '^(%S+)%s+(%d+)'
+  namemax = tonumber(namemax)
+  return fstype == 'ecryptfs' or (namemax ~= nil and namemax < 200)
+end
+
+local _disable_luac_cache = is_short_namemax_cache()
+if _disable_luac_cache then
+  vim.loader.enable(false)
+end
+
 local _mise_python = vim.fn.trim(vim.fn.system 'mise which python')
 if _mise_python ~= '' then
   vim.g.python3_host_prog = _mise_python
@@ -1040,6 +1057,11 @@ require('lazy').setup({
   -- In normal mode type `<space>sh` then write `lazy.nvim-plugin`
   -- you can continue same window with `<space>sr` which resumes last telescope search
 }, {
+  performance = {
+    cache = {
+      enabled = not _disable_luac_cache,
+    },
+  },
   ui = {
     -- If you are using a Nerd Font: set icons to an empty table which will use the
     -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
